@@ -142,27 +142,96 @@ def score_candidate(item: dict[str, Any], niche_keywords: list[str], trends: lis
     return score, matched
 
 
+def discover_gemini_flash_models(api_key: str) -> list[str]:
+    """Query the Gemini API for active Flash models supporting generateContent."""
+    try:
+        req = urllib.request.Request(
+            "https://generativelanguage.googleapis.com/v1beta/models",
+            headers={"x-goog-api-key": api_key},
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        found: list[str] = []
+        for m in data.get("models", []):
+            name = m.get("name", "").removeprefix("models/")
+            methods = m.get("supportedGenerationMethods", [])
+            if "generateContent" in methods and "flash" in name.lower() and "tts" not in name.lower() and "live" not in name.lower() and "image" not in name.lower():
+                found.append(name)
+        return sorted(found, reverse=True)
+    except Exception:
+        return []
+
+
+def extract_json_object(raw_text: str) -> dict[str, Any]:
+    cleaned = raw_text.strip()
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    return json.loads(cleaned)
+
+
 def call_gemini(prompt: str, api_key: str) -> dict[str, Any]:
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    preferred = os.environ.get("GEMINI_MODEL", "").strip()
+    candidates = [preferred] if preferred else [
+        "gemini-3.5-flash-lite",
+        "gemini-3.6-flash",
+        "gemini-3.8-flash",
+    ]
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
-            "temperature": 0.2,
             "responseMimeType": "application/json",
         },
     }
-    req = urllib.request.Request(
-        endpoint,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(raw_text)
+    body_bytes = json.dumps(payload).encode("utf-8")
 
+    tried: list[str] = []
+    last_err: Exception | None = None
+
+    def try_models(model_list: list[str]) -> dict[str, Any] | None:
+        nonlocal last_err
+        for model in model_list:
+            if not model or model in tried:
+                continue
+            tried.append(model)
+            endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+            req = urllib.request.Request(
+                endpoint,
+                data=body_bytes,
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": api_key,
+                },
+                method="POST",
+            )
+            try:
+                print(f"Calling Gemini model: {model}")
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                parts = data["candidates"][0]["content"]["parts"]
+                text_parts = [p.get("text", "") for p in parts if not p.get("thought") and p.get("text")]
+                raw_text = "\n".join(text_parts) if text_parts else parts[-1]["text"]
+                return extract_json_object(raw_text)
+            except urllib.error.HTTPError as exc:
+                err_body = exc.read().decode("utf-8", errors="replace")
+                print(f"[WARN] Gemini model {model} failed (HTTP {exc.code}): {err_body[:400]}", file=sys.stderr)
+                last_err = exc
+                if exc.code in (400, 404):
+                    continue
+                raise
+        return None
+
+    result = try_models(candidates)
+    if result is not None:
+        return result
+
+    discovered = discover_gemini_flash_models(api_key)
+    if discovered:
+        print(f"Auto-discovered Gemini models: {', '.join(discovered[:5])}")
+        result = try_models(discovered[:5])
+        if result is not None:
+            return result
+
+    raise RuntimeError(f"All Gemini models failed ({', '.join(tried)}): {last_err}")
 
 def call_openai(prompt: str, api_key: str) -> dict[str, Any]:
     model = os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
