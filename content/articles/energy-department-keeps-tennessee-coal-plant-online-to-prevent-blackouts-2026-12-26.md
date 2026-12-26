@@ -3,11 +3,11 @@ title: "Energy Department Keeps Tennessee Coal Plant Online to Prevent Blackouts
 slug: "energy-department-keeps-tennessee-coal-plant-online-to-prevent-blackouts-2026-12-26"
 type: "article"
 category: "grid-outages"
-status: "publish"
+status: "published"
 verifiedByHuman: true
 aiAssisted: true
 publishedAt: "2026-12-26T07:39:55Z"
-updatedAt: "2026-12-26T07:39:55Z"
+updatedAt: "2026-12-26T07:58:43Z"
 author: "Alex Mercer"
 summary: "U.S. Secretary of Energy Chris Wright issued an emergency order to keep a Tennessee coal plant online, aiming to prevent blackouts across the region."
 heroImage: "/assets/images/grid-demand-chart.svg"
