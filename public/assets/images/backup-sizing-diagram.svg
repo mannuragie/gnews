@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Home Backup Power Sizing Guide Diagram">
+  <rect width="1200" height="675" fill="#F4F1EA"/>
+  <rect x="44" y="40" width="1112" height="595" rx="8" fill="#FAF9F6" stroke="#DCD5C7" stroke-width="1.5"/>
+
+  <text x="92" y="98" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#14191F">24-Hour Home Outage Backup Tiers</text>
+  <text x="92" y="132" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#545E6A">Estimated LiFePO4 battery capacity needed for common U.S. household essentials (at ~85% inverter efficiency)</text>
+  <line x1="92" y1="158" x2="1108" y2="158" stroke="#E4DDD0" stroke-width="1.5"/>
+
+  <!-- Tier 1 Card -->
+  <rect x="92" y="196" width="316" height="365" rx="6" fill="#FFFFFF" stroke="#DDD6C8" stroke-width="1.5"/>
+  <rect x="92" y="196" width="316" height="10" rx="2" fill="#0E6B5E"/>
+  <text x="118" y="242" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0E6B5E">TIER 1 · APARTMENT / BASICS</text>
+  <text x="118" y="286" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#14191F">1,000 Wh</text>
+  <text x="118" y="314" font-family="system-ui, sans-serif" font-size="15" fill="#5B6470">~850 Wh usable AC output</text>
+  <line x1="118" y1="336" x2="382" y2="336" stroke="#ECE6DB" stroke-width="1"/>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#2A323B">
+    <text x="118" y="370">• Wi-Fi router + modem (15W)</text>
+    <text x="118" y="402">• 2 laptops + phones (80W)</text>
+    <text x="118" y="434">• CPAP machine overnight (60W)</text>
+    <text x="118" y="466">• LED lighting (20W)</text>
+  </g>
+  <rect x="118" y="502" width="264" height="36" rx="4" fill="#F2F6F5"/>
+  <text x="250" y="525" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#0E6B5E" text-anchor="middle">Runtime: 8–14 hours</text>
+
+  <!-- Tier 2 Card -->
+  <rect x="442" y="196" width="316" height="365" rx="6" fill="#FFFFFF" stroke="#C86D14" stroke-width="2"/>
+  <rect x="442" y="196" width="316" height="10" rx="2" fill="#C86D14"/>
+  <text x="468" y="242" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#C86D14">TIER 2 · 24H ESSENTIALS</text>
+  <text x="468" y="286" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#14191F">2,048 Wh</text>
+  <text x="468" y="314" font-family="system-ui, sans-serif" font-size="15" fill="#5B6470">~1,740 Wh usable AC output</text>
+  <line x1="468" y1="336" x2="732" y2="336" stroke="#ECE6DB" stroke-width="1"/>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#2A323B">
+    <text x="468" y="370">• Full-size refrigerator (~65W avg)</text>
+    <text x="468" y="402">• Wi-Fi + home office gear</text>
+    <text x="468" y="434">• CPAP + medical devices</text>
+    <text x="468" y="466">• Pair with 400W solar panel</text>
+  </g>
+  <rect x="468" y="502" width="264" height="36" rx="4" fill="#FBF3EA"/>
+  <text x="600" y="525" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#A6550B" text-anchor="middle">Runtime: 18–26 hours</text>
+
+  <!-- Tier 3 Card -->
+  <rect x="792" y="196" width="316" height="365" rx="6" fill="#FFFFFF" stroke="#DDD6C8" stroke-width="1.5"/>
+  <rect x="792" y="196" width="316" height="10" rx="2" fill="#14191F"/>
+  <text x="818" y="242" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#14191F">TIER 3 · MULTI-CIRCUIT</text>
+  <text x="818" y="286" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#14191F">4,096+ Wh</text>
+  <text x="818" y="314" font-family="system-ui, sans-serif" font-size="15" fill="#5B6470">~3,480 Wh usable · 120V/240V</text>
+  <line x1="818" y1="336" x2="1082" y2="336" stroke="#ECE6DB" stroke-width="1"/>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#2A323B">
+    <text x="818" y="370">• Fridge + deep freezer</text>
+    <text x="818" y="402">• Gas furnace blower or sump pump</text>
+    <text x="818" y="434">• 240V well pump via transfer switch</text>
+    <text x="818" y="466">• Expandable to 12 kWh+</text>
+  </g>
+  <rect x="818" y="502" width="264" height="36" rx="4" fill="#EFECE6"/>
+  <text x="950" y="525" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#14191F" text-anchor="middle">Runtime: 24–72+ hours</text>
+
+  <text x="92" y="605" font-family="ui-monospace, monospace" font-size="13" fill="#76808C">GridReady Editorial Technical Reference · Always verify appliance nameplate surge watts before purchasing</text>
+</svg>

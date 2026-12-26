@@ -1,0 +1,16 @@
+{
+  "name": "gridready-news",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GridReady — Independent U.S. Home Backup Power & Solar News, Policy Coverage, and Buying Guides (GitHub Pages + AI-Assisted 5W1H PR Workflow)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "draft:dry": "python3 scripts/fetch_and_draft.py --dry-run",
+    "draft": "python3 scripts/fetch_and_draft.py"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "googleTrendsRss": "https://trends.google.com/trending/rss?geo=US",
+  "nicheKeywords": [
+    "solar",
+    "battery",
+    "power outage",
+    "blackout",
+    "grid",
+    "electricity",
+    "utility",
+    "generator",
+    "portable power",
+    "power station",
+    "backup power",
+    "energy storage",
+    "net metering",
+    "inverter",
+    "kilowatt",
+    "megawatt",
+    "ecoflow",
+    "jackery",
+    "bluetti",
+    "anker solix",
+    "powerwall",
+    "enphase",
+    "generac",
+    "ev charger",
+    "heat wave",
+    "winter storm",
+    "energy rebate",
+    "tax credit"
+  ],
+  "primaryFeeds": [
+    {
+      "id": "eia-today",
+      "name": "U.S. Energy Information Administration — Today in Energy",
+      "url": "https://www.eia.gov/rss/todayinenergy.xml",
+      "category": "grid-outages",
+      "trustLevel": "official-government"
+    },
+    {
+      "id": "eia-press",
+      "name": "U.S. Energy Information Administration — Press Releases",
+      "url": "https://www.eia.gov/rss/press_rss.xml",
+      "category": "grid-outages",
+      "trustLevel": "official-government"
+    },
+    {
+      "id": "doe-news",
+      "name": "U.S. Department of Energy",
+      "url": "https://www.energy.gov/rss/articles.xml",
+      "category": "solar-policy",
+      "trustLevel": "official-government"
+    },
+    {
+      "id": "pv-magazine-usa",
+      "name": "pv magazine USA (Solar & Storage Industry)",
+      "url": "https://pv-magazine-usa.com/feed/",
+      "category": "solar-policy",
+      "trustLevel": "industry-trade-press"
+    },
+    {
+      "id": "utility-dive",
+      "name": "Utility Dive (U.S. Electric Grid & Utilities)",
+      "url": "https://www.utilitydive.com/feeds/news/",
+      "category": "grid-outages",
+      "trustLevel": "industry-trade-press"
+    }
+  ]
+}

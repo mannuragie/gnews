@@ -1,0 +1,49 @@
+{
+  "name": "GridReady",
+  "tagline": "U.S. Home Backup Power, Solar Storage & Grid Resilience Reporting",
+  "description": "Independent reporting on U.S. grid reliability, residential solar storage policy, utility rate shifts, and verified backup power buying guides.",
+  "siteUrl": "https://mannuragie.github.io/gnews",
+  "basePath": "",
+  "language": "en-US",
+  "locale": "US",
+  "contactEmail": "editorial@example.com",
+  "location": "Austin, TX (Update with your publication details)",
+  "publisher": {
+    "name": "GridReady Media",
+    "logo": "/assets/images/solar-home-battery.jpg",
+    "founded": "2026"
+  },
+  "defaultAuthor": {
+    "slug": "alex-mercer",
+    "name": "Alex Mercer",
+    "role": "Managing Editor, Energy & Backup Power",
+    "bio": "Replace this profile with your real name, credentials, and background. Google News requires transparent, verifiable human authorship and editorial accountability.",
+    "email": "editorial@example.com"
+  },
+  "monetization": {
+    "adsensePublisherId": "",
+    "adsenseSlots": {
+      "inArticle": "",
+      "sidebar": "",
+      "footer": ""
+    },
+    "affiliateDisclosureShort": "GridReady is reader-supported. When you buy through links in our Related Gear modules or Buying Guides, we may earn an affiliate commission at no extra cost to you. Editorial news coverage is independent of commercial partnerships."
+  },
+  "categories": [
+    {
+      "slug": "grid-outages",
+      "name": "Grid & Outages",
+      "description": "U.S. power grid reliability alerts, winter/summer demand forecasts, and utility rate updates."
+    },
+    {
+      "slug": "solar-policy",
+      "name": "Solar & Policy",
+      "description": "Federal and state solar storage incentives, net-metering updates, and official DOE/EIA/SEIA data."
+    },
+    {
+      "slug": "gear-releases",
+      "name": "Gear & Releases",
+      "description": "New portable power stations, whole-home battery launches, firmware updates, and safety recalls."
+    }
+  ]
+}

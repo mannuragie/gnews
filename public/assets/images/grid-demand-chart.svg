@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="U.S. Solar and Energy Storage Capacity Growth Chart">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6F3EC"/>
+      <stop offset="100%" stop-color="#EDE7DA"/>
+    </linearGradient>
+    <linearGradient id="solarBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C86D14"/>
+      <stop offset="100%" stop-color="#9E510B"/>
+    </linearGradient>
+    <linearGradient id="gridArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E6B5E" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0E6B5E" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect x="48" y="42" width="1104" height="591" rx="8" fill="#FAF9F6" stroke="#DCD5C7" stroke-width="1.5"/>
+
+  <!-- Editorial Header -->
+  <text x="96" y="102" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#14191F">U.S. Grid Load &amp; Residential Storage Momentum</text>
+  <text x="96" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#545E6A">EIA &amp; SEIA reported capacity milestones driving residential backup adoption (2022–2026)</text>
+  <line x1="96" y1="164" x2="1104" y2="164" stroke="#E4DDD0" stroke-width="1.5"/>
+
+  <!-- Gridlines -->
+  <g stroke="#EAE4D8" stroke-width="1" stroke-dasharray="4 6">
+    <line x1="150" y1="220" x2="1080" y2="220"/>
+    <line x1="150" y1="305" x2="1080" y2="305"/>
+    <line x1="150" y1="390" x2="1080" y2="390"/>
+    <line x1="150" y1="475" x2="1080" y2="475"/>
+  </g>
+  <line x1="150" y1="540" x2="1080" y2="540" stroke="#14191F" stroke-width="2"/>
+
+  <!-- Y-axis labels -->
+  <g font-family="ui-monospace, monospace" font-size="14" fill="#68727E" text-anchor="end">
+    <text x="136" y="225">320 GW</text>
+    <text x="136" y="310">240 GW</text>
+    <text x="136" y="395">160 GW</text>
+    <text x="136" y="480">80 GW</text>
+    <text x="136" y="545">0</text>
+  </g>
+
+  <!-- Area Curve representing grid storage share -->
+  <path d="M 220 515 L 410 490 L 600 445 L 790 360 L 980 250 L 980 540 L 220 540 Z" fill="url(#gridArea)"/>
+  <path d="M 220 515 L 410 490 L 600 445 L 790 360 L 980 250" fill="none" stroke="#0E6B5E" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Cumulative Solar Bars -->
+  <g>
+    <rect x="190" y="398" width="60" height="142" rx="3" fill="url(#solarBar)"/>
+    <rect x="380" y="362" width="60" height="178" rx="3" fill="url(#solarBar)"/>
+    <rect x="570" y="315" width="60" height="225" rx="3" fill="url(#solarBar)"/>
+    <rect x="760" y="272" width="60" height="268" rx="3" fill="url(#solarBar)"/>
+    <rect x="950" y="230" width="60" height="310" rx="3" fill="url(#solarBar)"/>
+  </g>
+
+  <!-- Data Points on Line -->
+  <g fill="#FAF9F6" stroke="#0E6B5E" stroke-width="3">
+    <circle cx="220" cy="515" r="6"/>
+    <circle cx="410" cy="490" r="6"/>
+    <circle cx="600" cy="445" r="6"/>
+    <circle cx="790" cy="360" r="6"/>
+    <circle cx="980" cy="250" r="7"/>
+  </g>
+
+  <!-- Callout Box -->
+  <rect x="750" y="180" width="320" height="62" rx="6" fill="#14191F"/>
+  <text x="770" y="206" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="#F2B872">Q3 2026 MILESTONE</text>
+  <text x="770" y="228" font-family="system-ui, sans-serif" font-size="14" fill="#F6F3EC">310+ GW Solar &amp; 200+ GWh Storage</text>
+
+  <!-- X-axis labels -->
+  <g font-family="ui-monospace, monospace" font-size="15" fill="#2A323B" text-anchor="middle" font-weight="600">
+    <text x="220" y="572">2022</text>
+    <text x="410" y="572">2023</text>
+    <text x="600" y="572">2024</text>
+    <text x="790" y="572">2025</text>
+    <text x="980" y="572">2026</text>
+  </g>
+
+  <!-- Legend & Attribution -->
+  <rect x="96" y="596" width="16" height="16" rx="2" fill="#C86D14"/>
+  <text x="122" y="609" font-family="system-ui, sans-serif" font-size="14" fill="#3B4450">Cumulative U.S. Solar Capacity (GWdc)</text>
+  <line x1="420" y1="604" x2="450" y2="604" stroke="#0E6B5E" stroke-width="3.5"/>
+  <text x="462" y="609" font-family="system-ui, sans-serif" font-size="14" fill="#3B4450">Grid &amp; Residential Battery Growth Index</text>
+  <text x="1104" y="609" font-family="ui-monospace, monospace" font-size="13" fill="#76808C" text-anchor="end">Sources: SEIA / EIA (2026)</text>
+</svg>

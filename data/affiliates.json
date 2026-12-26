@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ecoflow-delta-pro-3",
+    "brand": "EcoFlow",
+    "name": "EcoFlow DELTA Pro 3 (4,096Wh)",
+    "tier": "whole-home",
+    "capacityWh": 4096,
+    "outputWatts": 4000,
+    "surgeWatts": 8000,
+    "batteryChemistry": "LiFePO4",
+    "priceEstimate": "$2,999–$3,699",
+    "bestFor": "Heavy outages, 240V well pumps, and home transfer switches",
+    "highlights": [
+      "Dual 120V/240V output supports major home circuits",
+      "Expandable up to 12 kWh with extra batteries",
+      "10ms UPS switchover protects home office gear"
+    ],
+    "affiliateUrl": "https://us.ecoflow.com/pages/affiliate-program",
+    "merchantLabel": "Check Price at EcoFlow",
+    "commissionNote": "Replace affiliateUrl with your approved EcoFlow/Awin or Amazon Associates link"
+  },
+  {
+    "id": "anker-solix-f2000",
+    "brand": "Anker SOLIX",
+    "name": "Anker SOLIX F2000 (2,048Wh)",
+    "tier": "mid-home",
+    "capacityWh": 2048,
+    "outputWatts": 2400,
+    "surgeWatts": 2800,
+    "batteryChemistry": "LiFePO4",
+    "priceEstimate": "$1,199–$1,699",
+    "bestFor": "24-hour refrigerator, Wi-Fi, CPAP, and home office backup",
+    "highlights": [
+      "Built-in wheels and telescopic handle for easy moving",
+      "1,000W solar input recharges off-grid in ~2.5 peak sun hours",
+      "5-year warranty with 3,000+ LiFePO4 cycles"
+    ],
+    "affiliateUrl": "https://www.ankersolix.com/become-an-affiliate",
+    "merchantLabel": "Check Price at Anker SOLIX",
+    "commissionNote": "Replace affiliateUrl with your approved Anker SOLIX or Amazon Associates link"
+  },
+  {
+    "id": "bluetti-ac200l",
+    "brand": "BLUETTI",
+    "name": "BLUETTI AC200L (2,048Wh)",
+    "tier": "mid-home",
+    "capacityWh": 2048,
+    "outputWatts": 2400,
+    "surgeWatts": 3600,
+    "batteryChemistry": "LiFePO4",
+    "priceEstimate": "$1,199–$1,599",
+    "bestFor": "Solar-first backup setups and quiet indoor operation",
+    "highlights": [
+      "Up to 1,200W MPPT solar input for rapid daytime recharge",
+      "Expandable with B210/B300K external battery packs",
+      "Quiet fan curve suitable for bedrooms and CPAP machines"
+    ],
+    "affiliateUrl": "https://www.bluettipower.com/",
+    "merchantLabel": "Check Price at BLUETTI",
+    "commissionNote": "Replace affiliateUrl with your approved BLUETTI Impact/ShareASale or Amazon link"
+  },
+  {
+    "id": "jackery-explorer-1000-v2",
+    "brand": "Jackery",
+    "name": "Jackery Explorer 1000 v2 (1,070Wh)",
+    "tier": "essential",
+    "capacityWh": 1070,
+    "outputWatts": 1500,
+    "surgeWatts": 3000,
+    "batteryChemistry": "LiFePO4",
+    "priceEstimate": "$499–$799",
+    "bestFor": "Apartments, routers, laptops, CPAPs, and short 6–12h outages",
+    "highlights": [
+      "Compact 23.8 lb footprint fits easily in apartment closets",
+      "1-hour emergency fast AC charging before storms arrive",
+      "10-year rated LiFePO4 battery (4,000 cycles to 70%)"
+    ],
+    "affiliateUrl": "https://www.jackery.com/",
+    "merchantLabel": "Check Price at Jackery",
+    "commissionNote": "Replace affiliateUrl with your approved Jackery or Amazon Associates link"
+  }
+]
