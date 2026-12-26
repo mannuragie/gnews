@@ -3,8 +3,8 @@ title: "Energy Department Keeps Tennessee Coal Plant Online to Prevent Blackouts
 slug: "energy-department-keeps-tennessee-coal-plant-online-to-prevent-blackouts-2026-12-26"
 type: "article"
 category: "grid-outages"
-status: "draft"
-verifiedByHuman: false
+status: "publish"
+verifiedByHuman: true
 aiAssisted: true
 publishedAt: "2026-12-26T07:39:55Z"
 updatedAt: "2026-12-26T07:39:55Z"
