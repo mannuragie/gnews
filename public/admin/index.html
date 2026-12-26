@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editorial Desk | GridReady</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <div class="container admin-topbar__inner">
+      <a class="admin-brand" href="../">
+        <span class="admin-brand__name">Grid<span style="color:#f3b574;">Ready</span></span>
+        <span class="admin-brand__badge">Editorial Desk</span>
+      </a>
+      <div class="admin-topbar__actions">
+        <span id="admin-user-pill" class="admin-pill hidden"></span>
+        <a class="admin-btn-ghost" href="../" target="_blank" rel="noopener">Lihat Website &nearr;</a>
+        <button id="btn-logout" type="button" class="admin-btn-ghost hidden">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Step 1: Browser-Only Token Login -->
+  <main id="admin-auth-view" class="auth-wrap">
+    <div class="admin-card">
+      <h1>GridReady Editorial Desk</h1>
+      <p style="color:var(--ink-secondary);margin:0 0 1rem;">
+        Review draft 5W1H, ubah profil Author, atur AdSense, dan kelola link affiliate langsung dari dashboard ini — tanpa perlu masuk UI GitHub.
+      </p>
+
+      <div class="admin-helper">
+        <strong>Cara buat Token GitHub (1 kali saja, aman di browser Anda):</strong>
+        <ol>
+          <li>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub Fine-Grained Token &nearr;</a></li>
+          <li><strong>Token name:</strong> <code>GridReady Admin</code> · <strong>Repository access:</strong> pilih <em>Only select repositories</em> → <code>gnews</code></li>
+          <li>Di <strong>Repository permissions</strong>, aktifkan <strong>Read and write</strong> untuk: <strong>Actions</strong>, <strong>Contents</strong>, dan <strong>Pull requests</strong></li>
+          <li>Klik <strong>Generate token</strong>, lalu copy-paste ke bawah ini.</li>
+        </ol>
+      </div>
+
+      <div id="login-error" class="status-banner is-visible status-banner--error hidden"></div>
+
+      <form id="admin-login-form">
+        <div class="field">
+          <label for="login-repo">GitHub Repository (owner/repo)</label>
+          <input id="login-repo" type="text" value="mannuragie/gnews" required>
+        </div>
+        <div class="field">
+          <label for="login-token">GitHub Personal Access Token</label>
+          <input id="login-token" type="password" placeholder="github_pat_..." autocomplete="off" required>
+          <div class="field-hint">Token hanya disimpan di browser ini (localStorage) dan hanya dikirim langsung ke <code>api.github.com</code>.</div>
+        </div>
+        <button id="login-submit-btn" type="submit" class="btn btn--publish" style="width:100%;">Connect Editorial Desk</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Step 2: Authenticated Editorial Workspace -->
+  <main id="admin-workspace" class="container admin-shell hidden">
+    <div class="admin-tabs">
+      <div class="admin-tab-list" role="tablist">
+        <button type="button" class="admin-tab is-active" data-tab="drafts">
+          Antrean Draft <span id="count-drafts" class="tab-count">0</span>
+        </button>
+        <button type="button" class="admin-tab" data-tab="published">
+          Artikel &amp; Guides <span id="count-published" class="tab-count">0</span>
+        </button>
+        <button type="button" class="admin-tab" data-tab="settings">
+          Author &amp; AdSense
+        </button>
+        <button type="button" class="admin-tab" data-tab="affiliates">
+          Affiliate Products
+        </button>
+      </div>
+      <div style="display:flex;gap:0.55rem;padding-bottom:0.45rem;">
+        <button id="btn-run-bot" type="button" class="btn btn--primary" style="padding:0.48rem 0.85rem;font-size:0.76rem;">+ Generate Draft Baru</button>
+        <button id="btn-refresh-all" type="button" class="btn btn--outline" style="padding:0.48rem 0.85rem;font-size:0.76rem;">Refresh</button>
+      </div>
+    </div>
+
+    <div id="admin-status-banner" class="status-banner" role="status" aria-live="polite"></div>
+
+    <!-- Tab 1: Draft PR Queue -->
+    <section id="panel-drafts" class="admin-tab-panel">
+      <div class="desk-grid">
+        <aside class="queue-panel">
+          <div class="queue-panel__head">
+            <h2 class="queue-panel__title">Draft Menunggu Review</h2>
+          </div>
+          <ul id="draft-queue-list" class="queue-list"></ul>
+        </aside>
+        <div id="draft-editor-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Published Articles & Guides -->
+    <section id="panel-published" class="admin-tab-panel hidden">
+      <div class="desk-grid">
+        <aside class="queue-panel">
+          <div class="queue-panel__head">
+            <h2 class="queue-panel__title">Konten Live</h2>
+            <button id="btn-new-article" type="button" class="btn btn--primary" style="padding:0.3rem 0.6rem;font-size:0.72rem;">+ Tulis Baru</button>
+          </div>
+          <ul id="published-list" class="queue-list"></ul>
+        </aside>
+        <div id="published-editor-wrap">
+          <div class="admin-card">
+            <h2>Kelola Artikel &amp; Buying Guides</h2>
+            <p style="color:var(--ink-secondary);margin:0;">Pilih artikel di sebelah kiri untuk mengedit atau memperbaiki fakta, atau klik <strong>+ Tulis Baru</strong> untuk membuat artikel/panduan langsung.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Author, Publication & AdSense Settings -->
+    <section id="panel-settings" class="admin-tab-panel hidden"></section>
+
+    <!-- Tab 4: Affiliate Products -->
+    <section id="panel-affiliates" class="admin-tab-panel hidden"></section>
+  </main>
+
+  <script>window.__GRIDREADY_DEFAULT_REPO__ = "mannuragie/gnews";</script>
+  <script src="../assets/js/admin.js" defer></script>
+</body>
+</html>

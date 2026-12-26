@@ -1146,6 +1146,7 @@ ${rssItems}
   // robots.txt
   const robotsTxt = `User-agent: *
 Allow: /
+Disallow: /admin/
 
 Sitemap: ${absoluteUrl("/sitemap.xml")}
 Sitemap: ${absoluteUrl("/news-sitemap.xml")}
