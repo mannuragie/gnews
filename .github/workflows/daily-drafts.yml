@@ -1,0 +1,53 @@
+name: Daily AI 5W1H Draft PR (Human Review Required)
+
+on:
+  schedule:
+    # Runs daily at 13:00 UTC (8:00 AM EST)
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch US Google Trends + Official RSS & Generate 5W1H Draft
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 scripts/fetch_and_draft.py --max-drafts 1
+
+      - name: Open Pull Request for Human Fact-Checking
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain content/articles/)" ]; then
+            echo "No new draft generated today."
+            exit 0
+          fi
+
+          BRANCH="draft/$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "GridReady Newsroom Bot"
+          git config user.email "newsroom-bot@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add content/articles/
+          git commit -m "draft: add AI-assisted 5W1H article for human review"
+          git push -u origin "$BRANCH"
+
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --draft \
+            --title "Editorial Review: New 5W1H Backup Power Draft ($(date -u +%Y-%m-%d))" \
+            --body-file .draft_pr_body.md
